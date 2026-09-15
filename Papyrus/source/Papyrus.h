@@ -4,7 +4,7 @@
 //for use by Papyrus applications
 
 #include "Papyrus/Core/Application.h"
-#include "Papyrus/Log.h"
+#include "Papyrus/Debug/Log.h"
 
 //-----------------------------
 //ENTRY POINT

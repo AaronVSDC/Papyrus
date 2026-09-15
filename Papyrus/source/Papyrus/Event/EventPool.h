@@ -2,7 +2,7 @@
 #define PAPYRUSENGINE_EVENTPOOL_H
 #include "Papyrus/Core/Core.h"
 #include "Papyrus/Event/Event.h"
-#include "Papyrus/Log.h"
+#include "../Debug/Log.h"
 #include <new>
 
 namespace Papyrus

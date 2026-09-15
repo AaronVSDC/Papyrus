@@ -1,14 +1,15 @@
 #include "Application.h"
-#include "Papyrus/Log.h"
+#include "../Debug/Log.h"
 #include "Papyrus/Core/Time.h"
 #include "Papyrus/Event/EventSystem.h"
 namespace Papyrus 
 {
-	Application::Application()
+	Application::Application(int argc, char** argv)
 	{
 		PPR_LOG_INIT;
+		RendererAPI api = Renderer::parseAPIFromArgs(argc, argv);
+		Renderer::setAPI(api);
 		m_Window = std::unique_ptr<Window>(Window::create());
-		EventSystem::subscribeAll(this);
 	}
 
 	Application::~Application()
@@ -31,20 +32,4 @@ namespace Papyrus
 
 		}
 	}
-
-	void Application::onEvent(Event& e)
-	{
-		switch (e.getType())
-		{
-			case PPR_SID("EVENT_WINDOW_CLOSE"):
-			{
-				m_Running = false;
-			}
-		}
-
-		PPR_CORE_TRACE("{0}", e.toDebugString());
-
-
-	}
-
 }

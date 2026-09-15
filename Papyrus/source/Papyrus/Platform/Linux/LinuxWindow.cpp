@@ -1,5 +1,5 @@
 #include "LinuxWindow.h"
-#include "Papyrus/Log.h"
+#include "../../Debug/Log.h"
 
 
 namespace Papyrus

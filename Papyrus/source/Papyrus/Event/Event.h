@@ -3,7 +3,7 @@
 #include "Papyrus/Core/Core.h"
 #include "Papyrus/Utils/StringID.h"
 #include "Papyrus/Debug/DebugName.h"
-#include "Papyrus/Log.h"
+#include "../Debug/Log.h"
 
 namespace Papyrus
 {
@@ -22,7 +22,7 @@ namespace Papyrus
 		HashedString name;
 		ArgType	  type; 
 
-		[[no_unique_address]] DebugName debugName;
+		[[no_unique_address]] DebugName debugName; //todo: fix because no_unique_address can be ignored by compiler, apparently it depends on the vendors implementation. I'm too lazy to do it now
 
 		union
 		{

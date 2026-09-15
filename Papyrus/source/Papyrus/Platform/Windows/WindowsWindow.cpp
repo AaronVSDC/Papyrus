@@ -1,7 +1,8 @@
 #include "WindowsWindow.h"
-#include "Papyrus/Log.h"
+#include "Papyrus/Debug/Log.h"
 #include "Papyrus/Event/Event.h"
 #include "Papyrus/Event/EventSystem.h"
+#include "Papyrus/Platform/Windows/OpenGLContext.h"
 
 #include <Windowsx.h>
 
@@ -57,6 +58,9 @@ namespace Papyrus
 
 		ShowWindow(m_WindowHandle, SW_SHOWDEFAULT);
 
+		m_GraphicsContext = std::make_unique<OpenGLContext>(m_WindowHandle);
+		m_GraphicsContext->init();
+
 	}
 
 	void WindowsWindow::shutdown()
@@ -72,6 +76,8 @@ namespace Papyrus
 			TranslateMessage(&msg);
 			DispatchMessage(&msg);
 		}
+
+		m_GraphicsContext->swapBuffers();
 	}
 
 	//--------------------------------------
@@ -79,7 +85,7 @@ namespace Papyrus
 	//--------------------------------------
 	LRESULT WindowsWindow::WindowProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
 	{
-		WindowsWindow* self = reinterpret_cast<WindowsWindow*>(GetWindowLongPtrW(hWnd, GWLP_USERDATA));
+		auto* self = reinterpret_cast<WindowsWindow*>(GetWindowLongPtrW(hWnd, GWLP_USERDATA));
 
 		switch (msg)
 		{
@@ -154,8 +160,9 @@ namespace Papyrus
 			case WM_DESTROY:
 				PostQuitMessage(0);
 				return 0;
+			default:
+				return DefWindowProcW(hWnd, msg, wParam, lParam);
 		}
-		return DefWindowProcW(hWnd, msg, wParam, lParam);
 	}
 
 }

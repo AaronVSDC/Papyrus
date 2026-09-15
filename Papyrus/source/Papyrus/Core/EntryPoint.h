@@ -2,7 +2,7 @@
 #define PAPYRUSENGINE_ENTRY_POINT_H
 
 
-extern Papyrus::Application* Papyrus::createApplication(); 
+extern Papyrus::Application* Papyrus::createApplication(int argc, char** argv);
 
 #ifdef PPR_PLATFORM_WINDOWS
 
@@ -19,7 +19,9 @@ int APIENTRY wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PWSTR pCmdLi
 	AllocConsole();
 #endif
 
-	auto app = Papyrus::createApplication();
+
+	//todo: pass in the argc and argv and choose api that way. right now it defaults to openGL
+	auto app = Papyrus::createApplication(0, nullptr);
 	app->run();
 	delete app;
 	return 0;

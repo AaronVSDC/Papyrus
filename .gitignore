@@ -1,9 +1,9 @@
 /bin
-/cmake-build-debug
-/cmake-build-release
-/build-output
-/Papyrus/vendor
+/build-out
 /out
 /.vs
 /CmakeSettings.json
 /.idea
+
+/Papyrus/vendor/*
+!/Papyrus/vendor/glad

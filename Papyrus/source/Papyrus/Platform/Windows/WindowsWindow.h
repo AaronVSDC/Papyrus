@@ -2,6 +2,7 @@
 #define PAPYRUSENGINE_WINDOWS_WINDOW_H
 
 #include "Papyrus/Core/Window.h"
+#include "Papyrus/Renderer/GraphicsContext.h"
 
 namespace Papyrus
 {
@@ -32,6 +33,8 @@ namespace Papyrus
 		std::string m_Title;
 		unsigned int m_Width, m_Height;
 		//bool m_VSync;
+
+		std::unique_ptr<GraphicsContext> m_GraphicsContext;
 
 	};
 }

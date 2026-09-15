@@ -2,7 +2,7 @@
 #define PAPYRUSENGINE_LOG_H
 
 
-#include "Core/Core.h"
+#include "../Core/Core.h"
 #include "spdlog/spdlog.h"
 
 namespace Papyrus

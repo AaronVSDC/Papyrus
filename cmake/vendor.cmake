@@ -11,6 +11,7 @@ function(vendor_add name)
             GIT_REPOSITORY ${ARG_GIT_REPOSITORY}
             GIT_TAG        ${ARG_GIT_TAG}
             SOURCE_DIR     ${CMAKE_CURRENT_SOURCE_DIR}/vendor/${name}
+            GIT_SHALLOW    TRUE
     )
     FetchContent_MakeAvailable(${name})
 endfunction()
